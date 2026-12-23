@@ -167,7 +167,7 @@ Para ver los correos sin Docker, levanta solo Mailpit con `docker compose up -d 
 Lo que está fuera del MVP actual o queda pendiente:
 
 - **Email en producción:** en desarrollo los correos los atrapa Mailpit (no salen). Para producción hay que configurar `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` y `SMTP_PASS` en `.env` apuntando a un proveedor real (Brevo, SendGrid, etc.).
-- **Límite de peticiones:** el registro (20 por minuto) y `consultar-socio` (5 por minuto) tienen tope. Como la web llama a la API desde un solo servidor, el tope es global por ruta, no por cliente. El login no tiene límite todavía.
+- **Límite de peticiones:** el registro (20 por minuto) y `consultar-socio` (5 por minuto) tienen tope. Como la web llama a la API desde un solo servidor, el tope es global por ruta, no por cliente. El login admite 10 intentos por minuto por correo (quien conozca el correo del admin puede agotarle ese cupo durante un minuto).
 - **Socios sin correo:** quien se registró solo con teléfono no puede recuperar su tarjeta por la web (no hay SMS); debe pedirla en caja.
 - **Importación Fudo:** se supone que `Precio` en la hoja Adiciones es el precio de una unidad (el monto es `Precio × Cantidad`). Falta confirmarlo con un Excel real de Fudo. Las ventas sin productos en Adiciones no se importan y se informan como error.
 - Sin doble confirmación del correo (*double opt-in*).
