@@ -48,3 +48,24 @@ describe('POST /api/auth/login (e2e)', () => {
     return request(app.getHttpServer()).post('/api/auth/login').send({ email: 'no-es-correo' }).expect(400);
   });
 });
+
+describe('POST /api/auth/login con límites (e2e)', () => {
+  let app: INestApplication<App>;
+
+  beforeAll(async () => {
+    app = await crearApp(undefined, { conLimites: true });
+  });
+
+  afterAll(async () => {
+    await app.close();
+  });
+
+  it('corta con 429 tras 10 intentos sobre el mismo correo, sin afectar a otros', async () => {
+    const intentar = (email: string) =>
+      request(app.getHttpServer()).post('/api/auth/login').send({ email, password: 'otra-clave' });
+
+    for (let i = 0; i < 10; i++) await intentar('victima@cafeteria.test').expect(401);
+    await intentar(' Victima@Cafeteria.test ').expect(429);
+    await intentar('otro@cafeteria.test').expect(401);
+  });
+});

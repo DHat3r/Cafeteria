@@ -39,6 +39,8 @@ async function llamar<T>(ruta: string, init: RequestInit, { publica = false }: O
 
 // Nest responde { message: string | string[] }; si el servidor no responde JSON, texto genérico.
 async function mensajeDeError(respuesta: Response): Promise<string> {
+  // El límite de peticiones responde en inglés: se traduce para mostrarlo en pantalla.
+  if (respuesta.status === 429) return "Demasiados intentos. Espera un minuto y vuelve a probar.";
   try {
     const { message } = (await respuesta.json()) as { message?: string | string[] };
     if (Array.isArray(message)) return message.join(". ");
